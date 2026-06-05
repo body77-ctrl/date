@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go On A Date With Me? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #e75480;
+    --pink-light: #f4a7bb;
+    --pink-soft: #fff0f5;
+    --pink-medium: #ffe0eb;
+    --pink-dark: #c4365f;
+    --text-dark: #3a1a2a;
+    --text-mid: #7a4060;
+    --white: #ffffff;
+  }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  .page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--white);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1.5rem;
+  }
+  .page.active { display: flex; }
+
+  /* decorative blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* floating hearts */
+  .heart-float {
+    position: absolute;
+    color: var(--pink-light);
+    opacity: 0.18;
+    font-size: 1.8rem;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(-15deg); opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(15deg);  opacity: 0.03; }
+  }
+
+  /* ---- PAGE 1 ---- */
+  .main-q {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--pink);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 3rem;
+    z-index: 1;
+    position: relative;
+  }
+
+  .btns-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    z-index: 1;
+    position: relative;
+  }
+
+  .btn-yes {
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 16px 52px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 22px rgba(231,84,128,0.38);
+    text-transform: uppercase;
+  }
+  .btn-yes:hover {
+    background: var(--pink-dark);
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(231,84,128,0.45);
+  }
+
+  .btn-no {
+    background: var(--pink-soft);
+    color: var(--pink);
+    border: 2.5px solid var(--pink-light);
+    border-radius: 50px;
+    padding: 14px 40px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: fixed;
+    z-index: 999;
+    transition: background 0.15s;
+    box-shadow: 0 3px 12px rgba(231,84,128,0.15);
+  }
+  .btn-no:hover { background: var(--pink-medium); }
+
+  /* ---- SHARED SECTION TITLE ---- */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--pink);
+    text-align: center;
+    margin-bottom: 2rem;
+    z-index: 1;
+    position: relative;
+  }
+
+  /* ---- CALENDAR ---- */
+  .two-col {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    z-index: 1;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .calendar-wrap {
+    background: var(--pink-soft);
+    border-radius: 20px;
+    padding: 1.4rem 1.6rem;
+    border: 2px solid var(--pink-light);
+    min-width: 270px;
+    box-shadow: 0 4px 18px rgba(231,84,128,0.1);
+  }
+
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .cal-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .cal-nav {
+    background: var(--pink-medium);
+    border: 2px solid var(--pink-light);
+    color: var(--pink);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    transition: background 0.18s, transform 0.15s;
+  }
+  .cal-nav:hover { background: var(--pink-light); transform: scale(1.1); }
+  .cal-nav:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-day-name {
+    font-size: 0.72rem;
+    color: var(--text-mid);
+    text-align: center;
+    padding: 3px 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .cal-day {
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 7px 3px;
+    border-radius: 8px;
+    color: #ccc;
+  }
+  .cal-day.enabled {
+    color: var(--text-dark);
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .cal-day.enabled:hover { background: var(--pink-medium); color: var(--pink); }
+  .cal-day.selected {
+    background: var(--pink) !important;
+    color: var(--white) !important;
+    font-weight: 700;
+    border-radius: 50%;
+  }
+
+  .sel-date-label {
+    text-align: center;
+    color: var(--pink);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 10px;
+    min-height: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ---- TIME OPTIONS ---- */
+  .time-section { min-width: 200px; }
+  .pink-label {
+    color: var(--pink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+  .time-opts { display: flex; flex-direction: column; gap: 10px; }
+  .time-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--pink-light);
+    background: var(--pink-soft);
+    cursor: pointer;
+    color: var(--text-mid);
+    font-size: 0.97rem;
+    font-weight: 600;
+    transition: all 0.18s;
+    box-shadow: 0 2px 8px rgba(231,84,128,0.07);
+  }
+  .time-opt:hover { border-color: var(--pink); background: var(--pink-medium); color: var(--pink); }
+  .time-opt.selected { border-color: var(--pink); background: var(--pink); color: var(--white); font-weight: 700; }
+  .time-opt .t-icon { font-size: 1.3rem; }
+
+  /* ---- NEXT BUTTON ---- */
+  .next-btn {
+    background: var(--pink);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 15px 48px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2rem;
+    z-index: 1;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(231,84,128,0.3);
+    transition: transform 0.18s, background 0.18s, box-shadow 0.18s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .next-btn:hover { transform: scale(1.06); background: var(--pink-dark); box-shadow: 0 8px 26px rgba(231,84,128,0.38); }
+  .next-btn:disabled {
+    background: var(--pink-medium);
+    color: var(--pink-light);
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+    border: 2px solid var(--pink-light);
+  }
+
+  /* ---- FOOD GRID ---- */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    z-index: 1;
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+  }
+  .food-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px;
+    border-radius: 20px;
+    border: 2.5px solid var(--pink-light);
+    background: var(--pink-soft);
+    cursor: pointer;
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.18s;
+    box-shadow: 0 3px 12px rgba(231,84,128,0.08);
+  }
+  .food-opt:hover { border-color: var(--pink); background: var(--pink-medium); color: var(--pink); }
+  .food-opt.selected { border-color: var(--pink); background: var(--pink); color: var(--white); font-weight: 700; }
+  .food-emoji { font-size: 2.4rem; }
+
+  /* ---- CONFIRM CARD ---- */
+  .confirm-card {
+    background: var(--white);
+    border: 2.5px solid var(--pink-light);
+    border-radius: 28px;
+    padding: 2.2rem 2.5rem;
+    max-width: 400px;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(231,84,128,0.13);
+    text-align: center;
+  }
+  .confirm-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--pink);
+    margin-bottom: 1.6rem;
+  }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1.5px solid var(--pink-medium);
+    text-align: left;
+  }
+  .detail-row:last-of-type { border-bottom: none; }
+  .detail-icon { font-size: 1.3rem; min-width: 26px; }
+  .detail-lbl { color: var(--text-mid); font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; display: block; }
+  .detail-val { color: var(--text-dark); font-size: 1rem; font-weight: 600; margin-top: 2px; display: block; }
+
+  .copy-btn {
+    background: var(--white);
+    color: var(--pink);
+    border: 2.5px solid var(--pink);
+    border-radius: 50px;
+    padding: 13px 36px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.8rem;
+    width: 100%;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.18s;
+    box-shadow: 0 3px 14px rgba(231,84,128,0.14);
+  }
+  .copy-btn:hover { background: var(--pink); color: var(--white); }
+  .copy-btn.copied { background: var(--pink); color: var(--white); }
+
+  /* decoration strip */
+  .deco-strip {
+    position: absolute;
+    width: 100%;
+    height: 8px;
+    top: 0;
+    left: 0;
+    background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 20px, var(--pink-light) 20px, var(--pink-light) 40px);
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="deco-strip"></div>
+  <div id="hbg1"></div>
+
+  <p class="main-q">Will you go on a<br>date with me? 💕</p>
+
+  <div class="btns-row">
+    <button class="btn-yes" id="yesBtn" onclick="goPage2()">Yes 💖</button>
+    <button class="btn-no" id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="deco-strip"></div>
+  <div id="hbg2"></div>
+
+  <p class="section-title">When should our date be? 🗓️</p>
+
+  <div class="two-col">
+    <div>
+      <div class="calendar-wrap">
+        <div class="cal-header">
+          <button class="cal-nav" id="prevBtn" onclick="changeMonth(-1)">&#8249;</button>
+          <span class="cal-title" id="calTitle"></span>
+          <button class="cal-nav" id="nextBtn" onclick="changeMonth(1)">&#8250;</button>
+        </div>
+        <div class="cal-grid" id="calDays"></div>
+      </div>
+      <p class="sel-date-label" id="selDateLabel"></p>
+    </div>
+
+    <div class="time-section">
+      <span class="pink-label">What time? ⏰</span>
+      <div class="time-opts">
+        <div class="time-opt" id="t0" onclick="selTime(0,'Morning')">
+          <span class="t-icon">🌅</span> Morning
+        </div>
+        <div class="time-opt" id="t1" onclick="selTime(1,'Afternoon')">
+          <span class="t-icon">☀️</span> Afternoon
+        </div>
+        <div class="time-opt" id="t2" onclick="selTime(2,'Evening')">
+          <span class="t-icon">🌆</span> Evening
+        </div>
+        <div class="time-opt" id="t3" onclick="selTime(3,'Late Night')">
+          <span class="t-icon">🌙</span> Late Night
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="next-btn" id="nextBtn2" onclick="goPage3()" disabled>Next →</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="deco-strip"></div>
+  <div id="hbg3"></div>
+
+  <p class="section-title">What are you feeling? 🍽️</p>
+
+  <div class="food-grid">
+    <div class="food-opt" id="f0" onclick="selFood(0,'🍕 Pizza')">
+      <span class="food-emoji">🍕</span>Pizza
+    </div>
+    <div class="food-opt" id="f1" onclick="selFood(1,'🍔 Burger')">
+      <span class="food-emoji">🍔</span>Burger
+    </div>
+    <div class="food-opt" id="f2" onclick="selFood(2,'🌯 Shawarma')">
+      <span class="food-emoji">🌯</span>Shawarma
+    </div>
+    <div class="food-opt" id="f3" onclick="selFood(3,'☕ Coffee')">
+      <span class="food-emoji">☕</span>Coffee
+    </div>
+  </div>
+
+  <button class="next-btn" id="nextBtn3" onclick="goPage4()" disabled>Plan it ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <div class="deco-strip"></div>
+  <div id="hbg4"></div>
+
+  <div class="confirm-card">
+    <div class="confirm-title">It's a date! 💖</div>
+
+    <div class="detail-row">
+      <span class="detail-icon">📅</span>
+      <div>
+        <span class="detail-lbl">Date</span>
+        <span class="detail-val" id="conf-date">—</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-icon">⏰</span>
+      <div>
+        <span class="detail-lbl">Time</span>
+        <span class="detail-val" id="conf-time">—</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-icon">🍽️</span>
+      <div>
+        <span class="detail-lbl">Craving</span>
+        <span class="detail-val" id="conf-food">—</span>
+      </div>
+    </div>
+
+    <button class="copy-btn" id="copyBtn" onclick="copyDetails()">📋 Copy Details</button>
+  </div>
+</div>
+
+<script>
+  var state = { date: null, time: null, food: null, yesScale: 1 };
+  var calYear = 2026, calMonth = 6;
+  var startDate = new Date(2026, 6, 17);
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var dayNames = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+  function makeHearts(containerId, count) {
+    var c = document.getElementById(containerId);
+    if (!c) return;
+    for (var i = 0; i < count; i++) {
+      var h = document.createElement('span');
+      h.className = 'heart-float';
+      h.textContent = ['♥','♡','❤','💕'][i % 4];
+      h.style.left = (Math.random() * 92 + 4) + '%';
+      h.style.animationDelay = (Math.random() * 7) + 's';
+      h.style.animationDuration = (6 + Math.random() * 6) + 's';
+      h.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+      c.appendChild(h);
+    }
+  }
+  makeHearts('hbg1', 14);
+  makeHearts('hbg2', 10);
+  makeHearts('hbg3', 10);
+  makeHearts('hbg4', 16);
+
+  // --- NO BUTTON ESCAPE ---
+  var noBtn = document.getElementById('noBtn');
+  var yesBtn = document.getElementById('yesBtn');
+  noBtn.style.top = '72%';
+  noBtn.style.left = '62%';
+
+  noBtn.addEventListener('mouseenter', function () {
+    var pw = window.innerWidth, ph = window.innerHeight;
+    var bw = noBtn.offsetWidth + 20, bh = noBtn.offsetHeight + 20;
+    var nx = Math.random() * (pw - bw);
+    var ny = Math.random() * (ph - bh);
+    noBtn.style.left = nx + 'px';
+    noBtn.style.top = ny + 'px';
+  });
+
+  noBtn.addEventListener('click', function () {
+    state.yesScale = Math.min(state.yesScale + 0.3, 2.8);
+    yesBtn.style.transform = 'scale(' + state.yesScale + ')';
+    var pw = window.innerWidth, ph = window.innerHeight;
+    var bw = noBtn.offsetWidth + 20, bh = noBtn.offsetHeight + 20;
+    noBtn.style.left = (Math.random() * (pw - bw)) + 'px';
+    noBtn.style.top = (Math.random() * (ph - bh)) + 'px';
+  });
+
+  function showPage(n) {
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    document.getElementById('page' + n).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function goPage2() { showPage(2); renderCal(); }
+  function goPage3() { showPage(3); }
+  function goPage4() {
+    document.getElementById('conf-date').textContent = state.date;
+    document.getElementById('conf-time').textContent = state.time;
+    document.getElementById('conf-food').textContent = state.food;
+    showPage(4);
+  }
+
+  // --- CALENDAR ---
+  function renderCal() {
+    var title = document.getElementById('calTitle');
+    var grid = document.getElementById('calDays');
+    title.textContent = months[calMonth] + ' ' + calYear;
+    grid.innerHTML = '';
+
+    dayNames.forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'cal-day-name';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    for (var i = 0; i < firstDay; i++) {
+      var e = document.createElement('div');
+      e.className = 'cal-day';
+      grid.appendChild(e);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var e = document.createElement('div');
+      e.className = 'cal-day';
+      e.textContent = d;
+      var thisDate = new Date(calYear, calMonth, d);
+      if (thisDate >= startDate) {
+        e.classList.add('enabled');
+        (function (day) {
+          e.onclick = function () { selDate(day); };
+        })(d);
+        var checkStr = months[calMonth] + ' ' + d + ', ' + calYear;
+        if (state.date === checkStr) e.classList.add('selected');
+      } else {
+        e.style.color = '#ddd';
+      }
+      grid.appendChild(e);
+    }
+
+    document.getElementById('prevBtn').disabled = (calYear === 2026 && calMonth <= 6);
+    document.getElementById('nextBtn').disabled = (calYear === 2027 && calMonth >= 11);
+  }
+
+  function selDate(d) {
+    state.date = months[calMonth] + ' ' + d + ', ' + calYear;
+    document.getElementById('selDateLabel').textContent = '📅 ' + state.date;
+    renderCal();
+    checkPage2();
+  }
+
+  function changeMonth(dir) {
+    calMonth += dir;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    if (calYear === 2026 && calMonth < 6) { calMonth = 6; }
+    renderCal();
+  }
+
+  function selTime(i, label) {
+    [0, 1, 2, 3].forEach(function (j) { document.getElementById('t' + j).classList.remove('selected'); });
+    document.getElementById('t' + i).classList.add('selected');
+    state.time = label;
+    checkPage2();
+  }
+
+  function checkPage2() {
+    document.getElementById('nextBtn2').disabled = !(state.date && state.time);
+  }
+
+  function selFood(i, label) {
+    [0, 1, 2, 3].forEach(function (j) { document.getElementById('f' + j).classList.remove('selected'); });
+    document.getElementById('f' + i).classList.add('selected');
+    state.food = label;
+    document.getElementById('nextBtn3').disabled = false;
+  }
+
+  function copyDetails() {
+    var text = '💖 It\'s a Date!\n📅 Date: ' + state.date + '\n⏰ Time: ' + state.time + '\n🍽️ Craving: ' + state.food;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { showCopied(); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopied();
+    }
+  }
+
+  function showCopied() {
+    var btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function () {
+      btn.textContent = '📋 Copy Details';
+      btn.classList.remove('copied');
+    }, 2200);
+  }
+</script>
+</body>
+</html>
